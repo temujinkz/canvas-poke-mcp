@@ -1,7 +1,8 @@
-<img width="2304" height="1086" alt="Screenshot 2026-05-24 at 14 37 50" src="https://github.com/user-attachments/assets/1aec02a4-80b4-402e-bb21-929611c3f136" />
-
-
 # Canvas MCP for Poke
+
+<img alt="Poke answering Canvas questions" src="https://github.com/user-attachments/assets/1aec02a4-80b4-402e-bb21-929611c3f136" />
+
+<img alt="The tools this server exposes" src="docs/tools.png" width="640" />
 
 Custom MCP server that uses the Canvas LMS API to surface grades, deadlines, assignments, announcements, and calendar context inside [Poke](https://poke.com), the AI assistant I use day to day for managing my email, to‑do list, and academic schedule by text.
 
@@ -43,7 +44,10 @@ cp .env.example .env
 # Fill in CANVAS_BASE_URL, CANVAS_ACCESS_TOKEN, POKE_API_KEY (use 32+ random chars)
 
 python src/server.py
-# In a second terminal:
+
+# In another terminal, check it's up and see its tools:
+python scripts/list_tools.py http://localhost:8000/mcp
+# Or explore it interactively:
 npx @modelcontextprotocol/inspector
 ```
 
@@ -117,3 +121,12 @@ Keeping up with Canvas notifications, deadlines, and grade releases on top of pe
 ## License
 
 MIT. See `LICENSE`.
+
+## Project structure
+
+```
+src/server.py          the whole server: auth middleware, API helpers, one function per tool
+scripts/list_tools.py  smoke test that lists the running server's tools
+render.yaml            Render deploy config
+.env.example           every environment variable, with where to find it
+```
